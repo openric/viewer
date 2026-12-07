@@ -97,9 +97,10 @@ export function init3D(container, graphData, options = {}) {
     // subgraph to render richer context than ForceGraph3D's view of the node.
     const nodeById = new Map(nodes.map(n => [n.id, n]));
     const tooltip = resolveTooltip(options.tooltip);
+    let track = null;
     if (tooltip) {
       let lastMouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-      const track = (e) => { lastMouse = { x: e.clientX, y: e.clientY }; };
+      track = (e) => { lastMouse = { x: e.clientX, y: e.clientY }; };
       window.addEventListener('mousemove', track);
 
       graph.onNodeHover((node) => {
@@ -112,6 +113,15 @@ export function init3D(container, graphData, options = {}) {
         }
       });
     }
+
+    // Same contract as the 2D view (audit VIEW-02): destroy() lets go of the
+    // window listener, the tooltip, the animation loop and the WebGL scene.
+    graph.destroy = () => {
+      if (track) window.removeEventListener('mousemove', track);
+      if (tooltip) tooltip.remove();
+      if (typeof graph.pauseAnimation === 'function') graph.pauseAnimation();
+      if (typeof graph._destructor === 'function') graph._destructor();
+    };
 
     return graph;
   } catch (e) {

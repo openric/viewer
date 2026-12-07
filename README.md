@@ -35,7 +35,7 @@ Or via CDN:
 import { mount } from '@openric/viewer';
 
 const handle = mount(document.getElementById('viewer'), {
-  server: 'https://heratio.theahg.co.za/api/ric/v1',
+  server: 'https://ric.theahg.co.za/api/ric/v1',
   start: '/records/my-fonds',
   mode: '2d',          // '2d' | '3d'
   depth: 2,

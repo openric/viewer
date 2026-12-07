@@ -130,7 +130,7 @@ export function init2D(container, graphData, options = {}) {
       const origDestroy = instance.destroy.bind(instance);
       instance.destroy = () => {
         window.removeEventListener('mousemove', track);
-        tooltip.hide();
+        tooltip.remove();
         return origDestroy();
       };
     }

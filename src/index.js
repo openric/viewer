@@ -39,9 +39,20 @@ export function mount(element, config) {
   let depth = config.depth || 2;
   let instance = null;
 
-  async function render() {
+  // One disposer for every redraw and for unmount: listeners, tooltip, canvas.
+  function dispose() {
+    if (instance && typeof instance.destroy === 'function') instance.destroy();
+    instance = null;
     element.innerHTML = '';
+  }
+
+  async function render() {
+    dispose();
     const graph = await fetchSubgraph(config.server, root, depth);
+    if (!graph.nodes.length) {
+      showMessage(element, 'No entities to show for this record.', false);
+      return;
+    }
     const opts = {
       onNodeClick: config.onNodeClick,
       ...(config.libs || {}),
@@ -49,18 +60,19 @@ export function mount(element, config) {
     instance = mode === '3d'
       ? init3D(element, graph, opts)
       : init2D(element, graph, opts);
+    if (!instance) {
+      throw new Error(`the ${mode.toUpperCase()} graph could not be drawn (its library is missing or failed; see the console)`);
+    }
   }
 
   render().catch((e) => {
     console.error('[openric-viewer] initial render failed:', e);
-    element.innerHTML = `<div style="padding:1rem;color:#b91c1c;font-family:sans-serif;">Failed to load OpenRiC graph: ${e.message}</div>`;
+    showMessage(element, `Failed to load OpenRiC graph: ${e.message}`, true);
   });
 
   return {
     unmount() {
-      if (instance && typeof instance.destroy === 'function') instance.destroy();
-      element.innerHTML = '';
-      instance = null;
+      dispose();
     },
     async setRoot(uri) {
       root = uri;
@@ -71,6 +83,23 @@ export function mount(element, config) {
       await render();
     },
   };
+}
+
+/**
+ * Show a message in the container as text, never as markup: an error can carry
+ * text from the server (audit VIEW-01).
+ */
+function showMessage(element, message, isError) {
+  const doc = element.ownerDocument;
+  if (!doc) {
+    element.textContent = message;
+    return;
+  }
+  const div = doc.createElement('div');
+  if (isError) div.setAttribute('role', 'alert');
+  div.style.cssText = `padding:1rem;font-family:sans-serif;color:${isError ? '#b91c1c' : '#475569'};`;
+  div.textContent = message;
+  element.replaceChildren(div);
 }
 
 export { COLOURS, getColour, fromSubgraph, fetchSubgraph, init2D, init3D };

@@ -18,7 +18,7 @@ export function fromSubgraph(response) {
 /**
  * Fetch a subgraph from an OpenRiC-conformant server.
  *
- * @param {string} serverBase  Base URL, e.g. "https://heratio.theahg.co.za/api/ric/v1"
+ * @param {string} serverBase  Base URL, e.g. "https://ric.theahg.co.za/api/ric/v1"
  * @param {string} rootUri     Root entity URI or path, e.g. "/records/slug"
  * @param {number} depth       Subgraph depth (default 2)
  * @returns {Promise<{nodes: Array, edges: Array}>}
