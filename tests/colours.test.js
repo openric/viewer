@@ -138,3 +138,23 @@ test('getColour(node) — generic Activity falls back to Activity colour', () =>
 test('getColour(node) — Mechanism (canonical RiC-O 1.1 Agent subclass) has its own colour', () => {
   assert.equal(getColour({ type: 'rico:Mechanism' }), COLOURS.Mechanism);
 });
+
+// ---- getShape (v0.5.0) --------------------------------------------------
+
+import { getShape, SHAPES } from '../src/colours.js';
+
+test('getShape gives each kind its shape', () => {
+  assert.equal(getShape({ type: 'rico:RecordSet' }), 'round-rectangle');
+  assert.equal(getShape({ type: 'rico:Person' }), 'hexagon');
+  assert.equal(getShape({ type: 'rico:CorporateBody' }), 'ellipse');
+  assert.equal(getShape({ type: 'rico:Place' }), 'pentagon');
+  assert.equal(getShape({ type: 'rico:DateRange' }), 'diamond');
+  assert.equal(getShape({ type: 'rico:Activity' }), 'triangle');
+});
+
+test('getShape honours a node\'s own shape and falls back to the default', () => {
+  assert.equal(getShape({ type: 'rico:CorporateBody', shape: 'octagon' }), 'octagon');
+  assert.equal(getShape({ type: 'rico:Unicorn' }), SHAPES.default);
+  assert.equal(getShape('rico:Place'), 'pentagon');
+  assert.equal(getShape(null), SHAPES.default);
+});

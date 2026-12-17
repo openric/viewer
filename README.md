@@ -48,6 +48,14 @@ handle.setMode('3d');
 handle.unmount();
 ```
 
+### Shapes, shared context and layout (0.5.0)
+
+Each kind of entity has a shape as well as a colour, so the kinds can be told apart without colour: records are rounded squares, people and families hexagons, organisations circles, places pentagons, dates diamonds, activities triangles, rules barrels and concepts tags (`SHAPES`, `getShape(node)`). A node may carry its own `shape`, a Cytoscape shape name, to override its type's.
+
+An edge with `style: 'dashed'` is drawn as a faint dashed line without a name or arrow: a record that shares a creator, holder, place or date with the one in focus, rather than a relation between them.
+
+`init2D(container, graph, options)` also takes `focus` (the id of the node drawn larger), `layout` (any Cytoscape layout object), and `edgeFontSize` (default `8px`). Without `layout`, nodes that carry numeric `x` and `y` are placed there; otherwise the force layout is used as before. The lines' names are drawn on a dark band so they stay readable where lines cross.
+
 ## Portability proof
 
 The [live demo](https://viewer.openric.org) points the same viewer at two different servers:

@@ -47,6 +47,7 @@ export function init3D(container, graphData, options = {}) {
     source: e.source,
     target: e.target,
     label: e.label || e.predicate || '',
+    dashed: e.style === 'dashed',
   }));
 
   try {
@@ -70,7 +71,9 @@ export function init3D(container, graphData, options = {}) {
         return sprite;
       })
       .nodeThreeObjectExtend(false)
-      .linkDirectionalParticles(1)
+      // A shared-context line (v0.5.0) is fainter and carries no particle.
+      .linkColor((l) => (l.dashed ? 'rgba(156,163,175,0.35)' : 'rgba(255,255,255,0.6)'))
+      .linkDirectionalParticles((l) => (l.dashed ? 0 : 1))
       .linkLabel('label')
       .backgroundColor('#111827')
       .width(w)

@@ -8,7 +8,7 @@
  * (https://openric.org). Ported from the Heratio reference implementation.
  */
 
-import { COLOURS, getColour } from './colours.js';
+import { COLOURS, SHAPES, getColour, getShape } from './colours.js';
 import { fromSubgraph, fetchSubgraph } from './adapt-subgraph.js';
 import { init2D } from './viewer-2d.js';
 import { init3D } from './viewer-3d.js';
@@ -102,8 +102,8 @@ function showMessage(element, message, isError) {
   element.replaceChildren(div);
 }
 
-export { COLOURS, getColour, fromSubgraph, fetchSubgraph, init2D, init3D };
+export { COLOURS, SHAPES, getColour, getShape, fromSubgraph, fetchSubgraph, init2D, init3D };
 
 if (typeof window !== 'undefined') {
-  window.OpenricViewer = { mount, COLOURS, getColour, fromSubgraph, fetchSubgraph, init2D, init3D };
+  window.OpenricViewer = { mount, COLOURS, SHAPES, getColour, getShape, fromSubgraph, fetchSubgraph, init2D, init3D };
 }

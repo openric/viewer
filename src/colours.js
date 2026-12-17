@@ -25,6 +25,9 @@ export const COLOURS = {
   Reproduction: '#7d5fff',
   Activity: '#6f42c1',
   Place: '#fd7e14',
+  Date: '#74b816',
+  DateRange: '#74b816',
+  SingleDate: '#74b816',
   Thing: '#20c997',
   Concept: '#20c997',
   DocumentaryFormType: '#20c997',
@@ -91,4 +94,49 @@ export function getColour(typeOrNode) {
   }
   if (!typeOrNode) return COLOURS.default;
   return COLOURS[localName(typeOrNode)] || COLOURS.default;
+}
+
+/**
+ * A shape per kind of entity (Cytoscape shape names), so the kinds can be told
+ * apart without colour (v0.5.0). Records are squares, people and families
+ * hexagons, organisations circles, places pentagons, dates diamonds and
+ * activities triangles; anything else is a circle.
+ */
+export const SHAPES = {
+  RecordSet: 'round-rectangle',
+  Record: 'round-rectangle',
+  RecordPart: 'round-rectangle',
+  Instantiation: 'round-rectangle',
+  Person: 'hexagon',
+  Family: 'hexagon',
+  Agent: 'hexagon',
+  CorporateBody: 'ellipse',
+  Group: 'ellipse',
+  Place: 'pentagon',
+  Date: 'diamond',
+  DateRange: 'diamond',
+  SingleDate: 'diamond',
+  Activity: 'triangle',
+  Production: 'triangle',
+  Accumulation: 'triangle',
+  Custody: 'triangle',
+  Transfer: 'triangle',
+  Publication: 'triangle',
+  Reproduction: 'triangle',
+  Rule: 'barrel',
+  Mechanism: 'barrel',
+  Function: 'barrel',
+  Concept: 'tag',
+  Thing: 'tag',
+  DocumentaryFormType: 'tag',
+  CarrierType: 'tag',
+  ContentType: 'tag',
+  default: 'ellipse',
+};
+
+/** A node's shape: its own `shape` if the server gave one, else the shape of its type. */
+export function getShape(node) {
+  if (node && typeof node === 'object' && typeof node.shape === 'string' && node.shape) return node.shape;
+  if (node && typeof node === 'object' && 'type' in node) return SHAPES[getEffectiveType(node)] || SHAPES.default;
+  return SHAPES[localName(node)] || SHAPES.default;
 }

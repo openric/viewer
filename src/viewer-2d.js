@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-import { getColour } from './colours.js';
+import { getColour, getShape } from './colours.js';
 import { fromSubgraph } from './adapt-subgraph.js';
 import { resolveTooltip } from './tooltip.js';
 
@@ -18,6 +18,13 @@ import { resolveTooltip } from './tooltip.js';
  *   onNodeClick(data)       — click handler, called with node data
  *   onNodeHover(data|null)  — optional hover handler, in addition to tooltip
  *   tooltip                 — true|false|{render: fn}. Default: true.
+ *   focus                   — id of the node drawn larger, at the centre of attention (v0.5.0)
+ *   layout                  — a Cytoscape layout object, in place of the default force layout (v0.5.0).
+ *                             A node with numeric x and y is placed there when no layout is given.
+ *   edgeFontSize            — font size of the lines' names (default '8px', v0.5.0)
+ *
+ * A node may carry `shape` (a Cytoscape shape name) to override the shape of its type, and an
+ * edge `style: 'dashed'` for a line that shows a shared context rather than a relation (v0.5.0).
  */
 export function init2D(container, graphData, options = {}) {
   const { nodes, edges } = fromSubgraph(graphData);
@@ -41,8 +48,11 @@ export function init2D(container, graphData, options = {}) {
         label: node.label ? String(node.label).substring(0, maxLabelLen) : 'Unknown',
         type: node.type,
         colour: getColour(node), // pass whole node — dual-read across spec v0.37 boundary
+        shape: getShape(node),
+        size: node.id === options.focus ? Math.round(nodeSize * 1.6) : nodeSize,
         atomUrl: node.atomUrl || null,
       },
+      ...(Number.isFinite(node.x) && Number.isFinite(node.y) ? { position: { x: node.x, y: node.y } } : {}),
     });
   }
   edges.forEach((edge, idx) => {
@@ -51,7 +61,8 @@ export function init2D(container, graphData, options = {}) {
         id: `e${idx}`,
         source: edge.source,
         target: edge.target,
-        label: edge.label || edge.predicate || '',
+        label: edge.style === 'dashed' ? '' : (edge.label || edge.predicate || ''),
+        dashed: edge.style === 'dashed',
       },
     });
   });
@@ -70,8 +81,9 @@ export function init2D(container, graphData, options = {}) {
             'font-size': fontSize,
             'text-valign': 'bottom',
             'text-margin-y': '5px',
-            width: `${nodeSize}px`,
-            height: `${nodeSize}px`,
+            shape: 'data(shape)',
+            width: 'data(size)',
+            height: 'data(size)',
             'text-wrap': 'ellipsis',
             'text-max-width': '120px',
           },
@@ -85,19 +97,33 @@ export function init2D(container, graphData, options = {}) {
             'target-arrow-shape': 'triangle',
             'curve-style': 'bezier',
             label: 'data(label)',
-            'font-size': '7px',
+            'font-size': options.edgeFontSize || '8px',
             color: '#9ca3af',
             'text-rotation': 'autorotate',
+            'text-background-color': '#0f2328',
+            'text-background-opacity': 0.7,
+            'text-background-padding': '1px',
+          },
+        },
+        {
+          selector: 'edge[?dashed]',
+          style: {
+            'line-style': 'dashed',
+            'line-color': '#9ca3af',
+            'line-opacity': 0.75,
+            'target-arrow-shape': 'none',
           },
         },
       ],
-      layout: {
-        name: 'cose',
-        animate: false,
-        nodeRepulsion: () => options.nodeRepulsion || 5000,
-        idealEdgeLength: options.idealEdgeLength || 90,
-        padding: options.padding || 20,
-      },
+      layout: options.layout || (nodes.some(n => Number.isFinite(n.x) && Number.isFinite(n.y))
+        ? { name: 'preset', padding: options.padding || 20 }
+        : {
+            name: 'cose',
+            animate: false,
+            nodeRepulsion: () => options.nodeRepulsion || 5000,
+            idealEdgeLength: options.idealEdgeLength || 90,
+            padding: options.padding || 20,
+          }),
       userZoomingEnabled: true,
       userPanningEnabled: true,
       boxSelectionEnabled: false,
