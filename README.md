@@ -3,7 +3,7 @@
 Standalone 2D/3D graph viewer for **[OpenRiC](https://openric.org)**-conformant servers. Implementation-neutral: it drives any server that implements the OpenRiC Viewing API, not just the reference implementation.
 
 - **Spec:** [openric.org](https://openric.org)
-- **Reference implementation:** [github.com/openric/service](https://github.com/openric/service), running at [ric.theahg.co.za](https://ric.theahg.co.za)
+- **Reference implementation:** [github.com/openric/service](https://github.com/openric/service), running at [ric.openric.org](https://ric.openric.org)
 - **This repo:** [github.com/openric/viewer](https://github.com/openric/viewer)
 
 ## Install
@@ -35,7 +35,7 @@ Or via CDN:
 import { mount } from '@openric/viewer';
 
 const handle = mount(document.getElementById('viewer'), {
-  server: 'https://ric.theahg.co.za/api/ric/v1',
+  server: 'https://ric.openric.org/api/ric/v1',
   start: '/records/my-fonds',
   mode: '2d',          // '2d' | '3d'
   depth: 2,
@@ -52,7 +52,7 @@ handle.unmount();
 
 The [live demo](https://viewer.openric.org) points the same viewer at two different servers:
 
-1. **The reference service** at [ric.theahg.co.za](https://ric.theahg.co.za), the OpenRiC reference implementation
+1. **The reference service** at [ric.openric.org](https://ric.openric.org), the OpenRiC reference implementation
 2. **Static fixture backend**, which serves the OpenRiC [conformance fixture pack](https://github.com/openric/spec/tree/main/fixtures) as if it were a live API
 
 If both render correctly, the viewer depends only on the OpenRiC spec contract, not on any one server's behaviour.
