@@ -57,6 +57,10 @@ An edge with `style: 'dashed'` is drawn as a faint dashed line without a name or
 `init2D(container, graph, options)` also takes `focus` (the id of the node drawn larger), `layout` (any Cytoscape layout object), and `edgeFontSize` (default `8px`). Without `layout`, nodes that carry numeric `x` and `y` are placed there; otherwise the force layout is used as before. The lines' names are drawn on a dark band so they stay readable where lines cross.
 
 
+### Icons in 2D (0.7.0)
+
+Each 2D node carries an icon inside its shape, from Phosphor's Fill weight (MIT; see `licences/phosphor-LICENSE`), as named on https://openric.org/spec/graph-drawing.html: a profile for a person, three figures for a family, an archive box for a record set, a bank for the holder, and so on. The icon is drawn white on dark fills and `#0f2328` on light ones (`iconInk`), so it keeps 3:1 contrast. Pass `icons: false` to leave them out. `ICONS`, `getIcon(node, fill)`, `getIconName(node)` and `iconInk(fill)` are exported.
+
 ### Solid shapes in 3D (0.6.0)
 
 With three.js on the page (`options.THREE` or `window.THREE`), `init3D` draws each node as a solid of its 2D shape and colour, with its name beneath: a box for a round rectangle, six-, eight- and five-sided prisms for the hexagon, octagon and pentagon, an octahedron for the diamond, a three-sided cone for the triangle, a barrel and a dodecahedron, and a sphere otherwise. `options.focus` names the node drawn larger with white edges; shared-context links are dashed; the camera settles at an angle. Without three.js the 3D view draws name tags as before. `shapeGeometry(THREE, shape, r)` is exported. The convention is at https://openric.org/spec/graph-drawing.html.

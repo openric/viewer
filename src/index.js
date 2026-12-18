@@ -12,6 +12,7 @@ import { COLOURS, SHAPES, getColour, getShape } from './colours.js';
 import { fromSubgraph, fetchSubgraph } from './adapt-subgraph.js';
 import { init2D } from './viewer-2d.js';
 import { init3D, shapeGeometry } from './viewer-3d.js';
+import { ICONS, getIcon, getIconName, iconInk } from './icons.js';
 
 /**
  * Mount an OpenRiC viewer in a DOM element.
@@ -102,7 +103,7 @@ function showMessage(element, message, isError) {
   element.replaceChildren(div);
 }
 
-export { COLOURS, SHAPES, getColour, getShape, fromSubgraph, fetchSubgraph, init2D, init3D, shapeGeometry };
+export { COLOURS, SHAPES, getColour, getShape, fromSubgraph, fetchSubgraph, init2D, init3D, shapeGeometry, ICONS, getIcon, getIconName, iconInk };
 
 if (typeof window !== 'undefined') {
   window.OpenricViewer = { mount, COLOURS, SHAPES, getColour, getShape, fromSubgraph, fetchSubgraph, init2D, init3D };

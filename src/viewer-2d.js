@@ -5,6 +5,7 @@
  */
 
 import { getColour, getShape } from './colours.js';
+import { getIcon } from './icons.js';
 import { fromSubgraph } from './adapt-subgraph.js';
 import { resolveTooltip } from './tooltip.js';
 
@@ -22,6 +23,7 @@ import { resolveTooltip } from './tooltip.js';
  *   layout                  — a Cytoscape layout object, in place of the default force layout (v0.5.0).
  *                             A node with numeric x and y is placed there when no layout is given.
  *   edgeFontSize            — font size of the lines' names (default '8px', v0.5.0)
+ *   icons                   — false to leave out the Phosphor icon inside each node (default true, v0.7.0)
  *
  * A node may carry `shape` (a Cytoscape shape name) to override the shape of its type, and an
  * edge `style: 'dashed'` for a line that shows a shared context rather than a relation (v0.5.0).
@@ -49,6 +51,7 @@ export function init2D(container, graphData, options = {}) {
         type: node.type,
         colour: getColour(node), // pass whole node — dual-read across spec v0.37 boundary
         shape: getShape(node),
+        icon: options.icons === false ? null : getIcon({ ...node, shape: getShape(node) }, getColour(node)),
         size: node.id === options.focus ? Math.round(nodeSize * 1.6) : nodeSize,
         atomUrl: node.atomUrl || null,
       },
@@ -87,6 +90,10 @@ export function init2D(container, graphData, options = {}) {
             'text-wrap': 'ellipsis',
             'text-max-width': '120px',
           },
+        },
+        {
+          selector: 'node[icon]',
+          style: { 'background-image': 'data(icon)', 'background-width': '58%', 'background-height': '58%', 'background-clip': 'none' },
         },
         {
           selector: 'edge',
