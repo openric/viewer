@@ -746,6 +746,9 @@
         const opts = { onNodeClick: openNodePanel };
         if (modeSel.value === '3d') {
           currentInstance = init3D(viewerEl, graph, opts);
+          // Names are shown as written: the 3D library reads its labels as HTML.
+          var plain = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; };
+          if (currentInstance) currentInstance.nodeLabel(function (n) { return plain(n.name); }).linkLabel(function (l) { return plain(l.label); });
           if (currentInstance) { attachHoverForForceGraph(currentInstance); attachEdgeClickForForceGraph(currentInstance); }
         } else {
           currentInstance = init2D(viewerEl, graph, opts);
