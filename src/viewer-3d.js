@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+import { escapeHtml } from './tooltip.js';
 import { getColour, getShape } from './colours.js';
 import { fromSubgraph } from './adapt-subgraph.js';
 import { resolveTooltip } from './tooltip.js';
@@ -84,7 +85,7 @@ export function init3D(container, graphData, options = {}) {
       .graphData({ nodes: mappedNodes, links: mappedLinks })
       .nodeColor('colour')
       .nodeVal('val')
-      .nodeLabel('name')
+      .nodeLabel((n) => escapeHtml(n.name))
       .nodeThreeObject((node) => {
         if (THREE) {
           const group = new THREE.Group();
@@ -127,7 +128,7 @@ export function init3D(container, graphData, options = {}) {
         obj.computeLineDistances();
         return true;
       })
-      .linkLabel('label')
+      .linkLabel((l) => escapeHtml(l.label))
       .backgroundColor('#111827')
       .warmupTicks(THREE ? 150 : 0)
       .width(w)

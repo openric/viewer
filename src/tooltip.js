@@ -33,7 +33,7 @@ const STYLESHEET = `
   .openric-viewer-tooltip .orv-hint { margin-top: 0.45rem; color: #9ca3af; font-size: 0.72rem; font-style: italic; }
 `;
 
-function escapeHtml(s) {
+export function escapeHtml(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');

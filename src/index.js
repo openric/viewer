@@ -106,5 +106,5 @@ function showMessage(element, message, isError) {
 export { COLOURS, SHAPES, getColour, getShape, fromSubgraph, fetchSubgraph, init2D, init3D, shapeGeometry, ICONS, getIcon, getIconName, iconInk };
 
 if (typeof window !== 'undefined') {
-  window.OpenricViewer = { mount, COLOURS, SHAPES, getColour, getShape, fromSubgraph, fetchSubgraph, init2D, init3D };
+  window.OpenricViewer = { mount, COLOURS, SHAPES, getColour, getShape, fromSubgraph, fetchSubgraph, init2D, init3D, shapeGeometry, ICONS, getIcon, getIconName, iconInk };
 }
