@@ -1,6 +1,6 @@
 {
   "name": "@openric/viewer",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "Standalone 2D/3D graph viewer for OpenRiC-conformant servers. Implementation-neutral — drives any server that implements the OpenRiC Viewing API.",
   "keywords": [
     "openric",
@@ -38,7 +38,8 @@
     "dist",
     "src",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "licences"
   ],
   "scripts": {
     "dev": "vite",
