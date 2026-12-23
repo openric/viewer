@@ -100,12 +100,16 @@ npm run build            # produces dist/openric-viewer.esm.js + .umd.js + .css
 
 ## Publish (maintainers)
 
-Tag and push; GitHub Actions publishes to npm with provenance:
+Publishing is by hand from a maintainer's terminal; CI only builds and tests, tags included.
 
 ```bash
 npm version patch     # or minor / major
 git push --follow-tags
+npm run build
+npm publish --access public   # npm asks you to approve it in the browser
 ```
+
+Then make a GitHub release for the tag.
 
 ## Licence
 
