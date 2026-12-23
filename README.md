@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://openric.org/assets/img/openric-logo-dark.svg">
+    <img src="https://openric.org/assets/img/openric-logo.svg" alt="OpenRiC, Records in Contexts" width="420">
+  </picture>
+</p>
+
 # @openric/viewer
 
 Standalone 2D/3D graph viewer for **[OpenRiC](https://openric.org)**-conformant servers. Implementation-neutral: it drives any server that implements the OpenRiC Viewing API, not just the reference implementation.
